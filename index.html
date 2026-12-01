@@ -347,7 +347,7 @@
     <div class="container nav">
       <a href="#home" class="logo" aria-label="RecipePick 포트폴리오 처음으로"><span class="logo-mark"><i class="fa-solid fa-leaf"></i></span>Recipe<span class="pick">Pick</span></a>
       <nav class="nav-links" aria-label="섹션 이동"></nav>
-      <a class="btn btn-tomato nav-cta" href="#video"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
+      <a class="btn btn-tomato nav-cta" href="present.html" target="_blank" rel="noopener"><i class="fa-solid fa-circle-play"></i>온라인 발표 보기</a>
       <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </header>
@@ -702,7 +702,7 @@
     /* ---------- 내비게이션 · 모바일 메뉴 ---------- */
     document.querySelector(".nav-links").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}">${n.label}</a>`).join("");
     document.getElementById("drawer").innerHTML = NAV.map((n) => `<a href="${n.href}" data-sec="${n.href.slice(1)}"><i class="${n.icon}"></i>${n.label}</a>`).join("") +
-      `<a class="btn btn-tomato" href="#video" style="margin-top:auto;justify-content:center;color:#fff"><i class="fa-solid fa-circle-play" style="color:#fff"></i>온라인 발표 보기</a>`;
+      `<a class="btn btn-tomato" href="present.html" target="_blank" rel="noopener" style="margin-top:auto;justify-content:center;color:#fff"><i class="fa-solid fa-circle-play" style="color:#fff"></i>온라인 발표 보기</a>`;
     const burger = document.getElementById("burger");
     const setMenu = (open) => { document.body.classList.toggle("menu-open", open); burger.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기"); };
     burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));

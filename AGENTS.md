@@ -32,6 +32,7 @@
 - Push to `main` auto-deploys via platform Git integrations (no deploy hooks): Render (`render.yaml`, `autoDeployTrigger: commit`) and Netlify (`netlify.toml`).
 - GitHub Actions: `ci.yml` (tests/build/docker).
 - GitHub Pages: deployed from the main branch root → root `index.html` (single-file portfolio) + `assets/` + `.nojekyll`. Edit works/videos via the config arrays at the top of the `<script>` in `index.html`.
+- Online presentation: `present.html` (header "온라인 발표 보기") shows `assets/slides/` (JPG + `slides.js` with speaker notes). Regenerate after editing the pptx: `python tools/export_present_assets.py` (needs PowerPoint, ffmpeg, python-pptx).
 
 ## Video (docs/video)
 - Rebuild the 10-min presentation/demo video with `docs/video/tools/` (tts.py → export_slides.ps1 → record_demo.py → compose.py → check_final.py → gen_guide.py). Scene script/timing lives only in `tools/scenes.py`.
@@ -40,4 +41,6 @@
 
 ## Docs (진행일지·산출물)
 - `python docs/tools/build_docs.py` regenerates the 5 journals (fills only empty cells of the original forms in `docs/tools/templates/`) and 5 deliverables, re-saves them via Hancom Hwp COM and exports PDFs to `docs/pdf/`. Content lives in `docs/tools/doc_content.py`.
+- Styles (title 20pt, H1 15pt green, H2 12.5pt, body 10pt/160%, table cell padding, column alignment, gap under tables) are the constants at the top of `build_docs.py` (`EXTRA_CHAR`/`EXTRA_PARA`/`EXTRA_BORDER`).
+- File access approval is auto-allowed via `RegisterModule("FilePathCheckDLL", "FilePathCheckerModule")`; the registry entry `HKCU\Software\HNC\HwpAutomation\Modules\FilePathCheckerModule` must point at pyhwpx's `FilePathCheckerModule.dll`.
 - Hwp COM gotchas: use PowerShell COM (`hwp_to_pdf.ps1`), export PDF before re-saving the open HWPX, export to an ASCII temp path. HTML import/InsertFile crashes Hwp here.
