@@ -12,6 +12,9 @@ Write-Output ("files: {0}" -f $files.Count)
 
 Get-Process Hwp -ErrorAction SilentlyContinue | Stop-Process -Force
 $hwp = New-Object -ComObject HWPFrame.HwpObject
+# File access approval prompts are auto-allowed by the security module registered under
+# HKCU\Software\HNC\HwpAutomation\Modules\FilePathCheckerModule (pyhwpx FilePathCheckerModule.dll).
+try { $hwp.RegisterModule("FilePathCheckDLL", "FilePathCheckerModule") | Out-Null } catch {}
 $hwp.SetMessageBoxMode(0x00020021) | Out-Null
 try { $hwp.XHwpWindows.Item(0).Visible = $false } catch {}
 $failed = 0
