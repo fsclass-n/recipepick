@@ -67,7 +67,7 @@ const TECH_HIGHLIGHTS = [
   {
     icon: "fa-server",
     title: "EC2 + RDS/TiDB 자동 전환",
-    body: "주력 인프라는 AWS EC2 + RDS입니다. RDS가 멈추면 TiDB Cloud로 자동 전환되고, RDS가 복구되면 포트 감지로 자동 복귀합니다 — 시연 중에도 서비스가 끊기지 않습니다.",
+    body: "AWS EC2 + RDS로 운영하며 RDS가 멈추면 TiDB Cloud로 자동 전환되고, 복구되면 포트 감지로 자동 복귀하도록 설계했습니다. 현재 시연은 Render + TiDB 조합으로 동작합니다.",
   },
   {
     icon: "fa-rocket",
@@ -299,8 +299,8 @@ export default function Guide() {
           <i className="fa-solid fa-triangle-exclamation mt-0.5 shrink-0 text-amber-600" />
           <div className="text-sm leading-relaxed text-amber-900 dark:text-amber-200">
             <strong className="font-semibold">시연 서비스 이용 안내</strong> — 공개 테스트 계정은 여러 사람이 함께 사용합니다.
-            개인 정보는 입력하지 말아 주세요. 백업 사이트(Render)는 무료 티어라 첫 접속이 1분 정도 걸릴 수 있으며,
-            주력 사이트(recipepick.duckdns.org)는 항상 켜져 있습니다.
+            개인 정보는 입력하지 말아 주세요. 무료 티어(Render)에서 동작해 첫 접속은 1분 정도 걸릴 수 있고,
+            이후에는 쾌적하게 이용할 수 있습니다.
           </div>
         </div>
         <Faq />

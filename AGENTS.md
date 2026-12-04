@@ -29,7 +29,8 @@
 - RPA: respect robots.txt; Emart (Akamai) and Lotte ON (robots Disallow) are `live_enabled = False` → demo data.
 
 ## Deploy
-- Push to `main` auto-deploys via platform Git integrations (no deploy hooks): Render (`render.yaml`, `autoDeployTrigger: commit`) and Netlify (`netlify.toml`).
+- Push to `main` auto-deploys via platform Git integrations (no deploy hooks): Render (`render.yaml`, `autoDeployTrigger: commit`) and Netlify (`netlify.toml`). Render + TiDB is the ONLY live deployment.
+- EC2+RDS was decommissioned (cost, 2026-12) — the instance is deleted, so `recipepick.duckdns.org` is dead. `.github/workflows/deploy-ec2.yml` is manual-only (`workflow_dispatch`); re-add the push trigger if EC2 is reprovisioned. `deploy/` scripts and the RDS↔TiDB failover code are kept for reuse.
 - GitHub Actions: `ci.yml` (tests/build/docker).
 - GitHub Pages: deployed from the main branch root → root `index.html` (single-file portfolio) + `assets/` + `.nojekyll`. Edit works/videos via the config arrays at the top of the `<script>` in `index.html`.
 - Online presentation: `present.html` (header "온라인 발표 보기") shows `assets/slides/` (JPG + `slides.js` with speaker notes). Regenerate after editing the pptx: `python tools/export_present_assets.py` (needs PowerPoint, ffmpeg, python-pptx).

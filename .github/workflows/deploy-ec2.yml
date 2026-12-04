@@ -1,8 +1,8 @@
 name: Deploy EC2
 
+# EC2 인스턴스는 비용 문제로 삭제됨(2026-12) — push 자동 배포는 끄고 수동 실행만 남긴다.
+# EC2를 다시 프로비저닝하면 push 트리거를 되살리면 된다.
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 # The existing CI workflow remains the quality gate. This workflow only deploys
