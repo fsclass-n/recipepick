@@ -6,6 +6,7 @@ const COLUMNS = [
   {
     title: "서비스",
     links: [
+      { to: "/guide", label: "활용 가이드" },
       { to: "/#lookbook", label: "식단 룩북" },
       { to: "/#rescue", label: "레스큐 키친이란?" },
       { to: "/deals", label: "오늘의 마감세일" },

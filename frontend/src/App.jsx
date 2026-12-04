@@ -7,6 +7,7 @@ import { useAuth } from "./context/AuthContext";
 import Dashboard from "./pages/Dashboard";
 import Deals from "./pages/Deals";
 import Fridge from "./pages/Fridge";
+import Guide from "./pages/Guide";
 import Landing from "./pages/Landing";
 import Legal from "./pages/Legal";
 import Login from "./pages/Login";
@@ -69,6 +70,7 @@ export default function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route index element={<Landing />} />
+          <Route path="guide" element={<Guide />} />
           <Route path="login" element={<Login />} />
           <Route path="terms" element={<Legal type="terms" />} />
           <Route path="privacy" element={<Legal type="privacy" />} />
